@@ -10,7 +10,7 @@ def run_command(device, command):
     connection = ConnectHandler(password=os.environ["NET_PASSWORD"], **device)
     output = connection.send_command(command)
     connection.disconnect()
-    return output
+    return output.strip()
 
 
 def collect_all(devices, command):
