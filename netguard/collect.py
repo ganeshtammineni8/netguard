@@ -1,5 +1,6 @@
 """Log in to devices and fetch text from them."""
 import os
+from concurrent.futures import ThreadPoolExecutor
 
 from netmiko import ConnectHandler, NetmikoAuthenticationException, NetmikoTimeoutException
 
@@ -13,14 +14,18 @@ def run_command(device, command):
 
 
 def collect_all(devices, command):
-    """Run a command on every device. One bad device does not stop the rest."""
+    """Run a command on many devices at once. One bad device does not stop the rest."""
     results = {}
     failed = {}
-    for name, device in devices.items():
-        try:
-            results[name] = run_command(device, command)
-        except NetmikoTimeoutException:
-            failed[name] = "no answer"
-        except NetmikoAuthenticationException:
-            failed[name] = "wrong login"
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        jobs = {}
+        for name, device in devices.items():
+            jobs[name] = pool.submit(run_command, device, command)
+        for name, job in jobs.items():
+            try:
+                results[name] = job.result()
+            except NetmikoTimeoutException:
+                failed[name] = "no answer"
+            except NetmikoAuthenticationException:
+                failed[name] = "wrong login"
     return results, failed
