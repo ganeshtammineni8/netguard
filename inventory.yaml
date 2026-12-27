@@ -1,17 +1,10 @@
-practice-01:
-  device_type: linux
-  host: 127.0.0.1
-  port: 2222
-  username: ganesh
-
-practice-02:
-  device_type: linux
-  host: 127.0.0.1
-  port: 2222
-  username: ganesh
+srl1:
+  device_type: nokia_srl
+  host: 172.20.20.11
+  username: admin
 
 dead-switch:
-  device_type: linux
+  device_type: nokia_srl
   host: 127.0.0.1
   port: 2299
-  username: ganesh
+  username: admin

@@ -41,5 +41,5 @@ The tests use fake devices, so no real device is needed.
 
 ## Status
 
-This is lab work. So far it has been tested against a Linux SSH container that serves a
-sample Cisco config. Next: virtual network devices from more than one vendor.
+This is lab work. It has been tested against a Nokia SR Linux switch in containerlab and a
+Linux SSH container that serves a sample Cisco config.
