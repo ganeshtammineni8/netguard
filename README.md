@@ -21,15 +21,24 @@ The password is read from the environment, never from the code:
 
     export NET_PASSWORD=your-lab-password
     python3 backup.py
+
+Approve the configs once, then check for changes at any time:
+
+    mkdir -p approved && cp backups/*.cfg approved/
+    python3 backup.py
     python3 guard.py approved backups
 
 ## Example output
 
-    MISSING  dead-switch: no backup found
-    DRIFT    practice-01
-         -  transport input ssh
-         +  transport input telnet ssh
-    OK       practice-02
+One interface description was changed by hand on a Nokia SR Linux switch:
+
+    SAVED   srl1
+    FAILED  dead-switch: no answer
+    DRIFT    srl1
+         + set / interface ethernet-1/1 description "secret change"
+
+If a device cannot be reached, its old backup is set aside and the check reports
+`MISSING`, so an old config is never mistaken for the current one.
 
 The exit code is 1 when something needs attention and 0 when everything matches.
 

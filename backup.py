@@ -30,3 +30,6 @@ for name, config in results.items():
     print(f"SAVED   {name}")
 for name, reason in failed.items():
     print(f"FAILED  {name}: {reason}")
+    old = Path(f"backups/{name}.cfg")
+    if old.exists():
+        old.rename(f"backups/{name}.old")
